@@ -78,40 +78,54 @@ const Navbar = ({ activePage, setActivePage }) => {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
             onClick={() => handleNavClick('home')} 
-            className="flex items-center group cursor-pointer border-none bg-transparent outline-none"
+            className="flex items-center gap-3 md:gap-4 group cursor-pointer border-none bg-transparent outline-none"
           >
-            {/* Premium Circular Logo Badge (no white box) */}
-            <div 
-              className="relative flex items-center justify-center w-[64px] h-[64px] rounded-full transition-transform duration-300 group-hover:scale-[1.05]"
+            {/* Premium Hexagonal Badge */}
+            <motion.div 
+              className="relative flex items-center justify-center w-[70px] h-[76px] transition-transform duration-300 group-hover:scale-105"
               style={{
-                background: 'radial-gradient(circle at 35% 35%, #2563EB 0%, #1D4ED8 40%, #0F172A 100%)',
-                boxShadow: '0 8px 18px rgba(30, 58, 138, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.4)',
-                border: '1px solid rgba(255, 255, 255, 0.2)'
+                filter: 'drop-shadow(0 10px 14px rgba(15,23,42,0.28)) drop-shadow(0 0 9px rgba(139,92,246,0.20)) drop-shadow(0 0 8px rgba(56,189,248,0.16))'
+              }}
+              animate={{ 
+                y: [0, -2, 0]
+              }}
+              transition={{ 
+                duration: 6, 
+                repeat: Infinity, 
+                ease: "easeInOut" 
               }}
             >
-              {/* Glossy top highlight */}
-              <div className="absolute top-0 left-[15%] w-[70%] h-[35%] bg-white/20 rounded-full blur-[1px]" />
-              
-              {/* Inner Soft Glow */}
-              <motion.div 
-                className="absolute inset-0 bg-cyan-400/20 rounded-full blur-[8px]" 
-                animate={{ scale: [1, 1.05, 1], opacity: [0.6, 1, 0.6] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              />
-
-              {/* The Logo Image */}
-              <img 
-                src="https://www.image2url.com/r2/default/images/1781941122628-e3ebfd90-d2a9-4569-9bbc-6a4bb173b0b9.png" 
-                alt="VETRINEX Logo" 
-                className="w-[42px] h-[42px] object-contain relative z-10"
-                style={{ 
-                  filter: 'contrast(1.25) brightness(1.1) drop-shadow(0 2px 6px rgba(0,0,0,0.4))' 
+              {/* Hexagon Border Layer (Subtle cyan + violet + silver gradient stroke) */}
+              <div 
+                className="absolute inset-0 z-0"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(56,189,248,0.8), rgba(139,92,246,0.8), rgba(203,213,225,0.6))',
+                  clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
                 }}
               />
-            </div>
+              
+              {/* Hexagon Inner Glass Layer (Matte graphite / black chrome gradient) */}
+              <div 
+                className="absolute inset-[1.5px] z-10 flex items-center justify-center"
+                style={{
+                  background: 'linear-gradient(135deg, #020617 0%, #111827 38%, #27272a 68%, #3f3f46 100%)',
+                  clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+                }}
+              >
+                <img 
+                  src="https://www.image2url.com/r2/default/images/1781941122628-e3ebfd90-d2a9-4569-9bbc-6a4bb173b0b9.png" 
+                  alt="VETRINEX Logo" 
+                  className="w-auto h-[56px] md:h-[62px] object-contain relative z-20"
+                  style={{
+                    filter: 'contrast(1.3) saturate(1.15) drop-shadow(0 1px 2px rgba(0,0,0,0.75)) drop-shadow(0 0 5px rgba(255,255,255,0.45)) drop-shadow(0 0 8px rgba(56,189,248,0.30))'
+                  }}
+                />
+              </div>
+            </motion.div>
+            
             <span 
-              className="ml-[16px] text-[#020617]"
-              style={{ fontWeight: 900, fontSize: '28px', letterSpacing: '0.01em' }}
+              className="text-[#020617]"
+              style={{ fontWeight: 800, fontSize: '26px', letterSpacing: '0.03em' }}
             >
               VETRINEX
             </span>
